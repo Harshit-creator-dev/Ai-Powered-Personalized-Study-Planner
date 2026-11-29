@@ -2,7 +2,7 @@ const User = require('../models/User');
 const jwt = require('jsonwebtoken');
 const { sendOtpEmail } = require('../utils/emailService');
 
-const JWT_SECRET = process.env.JWT_SECRET || 'inficreator_secure_jwt_token_secret_key_2026_x89a';
+const JWT_SECRET = process.env.JWT_SECRET || 'saarni_ai_secure_jwt_token_secret_key_2026_x89a';
 
 /**
  * Register new user & send OTP to email

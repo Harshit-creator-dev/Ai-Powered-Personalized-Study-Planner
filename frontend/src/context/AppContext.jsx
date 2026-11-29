@@ -31,7 +31,7 @@ export const AppProvider = ({ children }) => {
   };
 
   const refreshPlans = useCallback(async () => {
-    const token = localStorage.getItem('inficreator_auth_token');
+    const token = localStorage.getItem('saarni_auth_token');
     if (!token) {
       setPlans([]);
       setCurrentPlan(null);
@@ -51,7 +51,7 @@ export const AppProvider = ({ children }) => {
   }, [workspaceId, currentPlan]);
 
   const refreshDashboard = useCallback(async (targetPlanId) => {
-    const token = localStorage.getItem('inficreator_auth_token');
+    const token = localStorage.getItem('saarni_auth_token');
     if (!token) {
       setDashboardStats(null);
       return;

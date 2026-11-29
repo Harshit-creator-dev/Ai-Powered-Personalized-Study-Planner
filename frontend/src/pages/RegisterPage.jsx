@@ -100,7 +100,7 @@ export const RegisterPage = () => {
             Create Your Account
           </h1>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.9375rem' }}>
-            Join InfiCreator and generate AI-driven study timetables tailored to you
+            Join Saarni AI and generate AI-driven study timetables tailored to you
           </p>
         </div>
 

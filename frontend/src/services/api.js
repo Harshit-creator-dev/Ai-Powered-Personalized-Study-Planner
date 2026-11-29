@@ -13,7 +13,7 @@ const api = axios.create({
 // Request interceptor to attach JWT token
 api.interceptors.request.use(
   (config) => {
-    const token = localStorage.getItem('inficreator_auth_token');
+    const token = localStorage.getItem('saarni_auth_token');
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
@@ -28,10 +28,8 @@ api.interceptors.response.use(
   (error) => {
     if (error.response?.status === 401) {
       // If unauthorized and token exists, clear token
-      if (localStorage.getItem('inficreator_auth_token')) {
-        localStorage.removeItem('inficreator_auth_token');
-        localStorage.removeItem('inficreator_auth_user');
-      }
+      localStorage.removeItem('saarni_auth_token');
+      localStorage.removeItem('saarni_auth_user');
     }
     const errorMsg = error.response?.data?.message || error.message || 'An unexpected API error occurred.';
     const customError = new Error(errorMsg);

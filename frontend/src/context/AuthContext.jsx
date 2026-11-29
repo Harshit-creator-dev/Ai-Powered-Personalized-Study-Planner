@@ -4,10 +4,10 @@ import { loginUser, registerUser, verifyOtp as verifyOtpApi, resendOtp as resend
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
-  const [token, setToken] = useState(() => localStorage.getItem('inficreator_auth_token') || null);
+  const [token, setToken] = useState(() => localStorage.getItem('saarni_auth_token') || null);
   const [user, setUser] = useState(() => {
     try {
-      const savedUser = localStorage.getItem('inficreator_auth_user');
+      const savedUser = localStorage.getItem('saarni_auth_user');
       return savedUser ? JSON.parse(savedUser) : null;
     } catch {
       return null;
@@ -18,13 +18,13 @@ export const AuthProvider = ({ children }) => {
   // Check user session on initial load
   useEffect(() => {
     const verifySession = async () => {
-      const storedToken = localStorage.getItem('inficreator_auth_token');
+      const storedToken = localStorage.getItem('saarni_auth_token');
       if (storedToken) {
         try {
           const res = await getCurrentUser();
           if (res.success && res.data) {
             setUser(res.data);
-            localStorage.setItem('inficreator_auth_user', JSON.stringify(res.data));
+            localStorage.setItem('saarni_auth_user', JSON.stringify(res.data));
           } else {
             logout();
           }
@@ -43,8 +43,8 @@ export const AuthProvider = ({ children }) => {
     if (res.success && res.token) {
       setToken(res.token);
       setUser(res.user);
-      localStorage.setItem('inficreator_auth_token', res.token);
-      localStorage.setItem('inficreator_auth_user', JSON.stringify(res.user));
+      localStorage.setItem('saarni_auth_token', res.token);
+      localStorage.setItem('saarni_auth_user', JSON.stringify(res.user));
     }
     return res;
   };
@@ -64,8 +64,8 @@ export const AuthProvider = ({ children }) => {
   const logout = useCallback(() => {
     setToken(null);
     setUser(null);
-    localStorage.removeItem('inficreator_auth_token');
-    localStorage.removeItem('inficreator_auth_user');
+    localStorage.removeItem('saarni_auth_token');
+    localStorage.removeItem('saarni_auth_user');
     window.location.href = '/login';
   }, []);
 

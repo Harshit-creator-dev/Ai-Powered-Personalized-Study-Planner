@@ -12,7 +12,7 @@ const authMiddleware = async (req, res, next) => {
     }
 
     const token = authHeader.split(' ')[1];
-    const secret = process.env.JWT_SECRET || 'inficreator_secure_jwt_token_secret_key_2026_x89a';
+    const secret = process.env.JWT_SECRET || 'saarni_ai_secure_jwt_token_secret_key_2026_x89a';
 
     const decoded = jwt.verify(token, secret);
     

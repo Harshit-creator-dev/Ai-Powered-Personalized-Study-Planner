@@ -38,7 +38,7 @@ export const Navbar = ({ onToggleSidebar }) => {
           {/* Desktop Title */}
           <div className="navbar-desktop-title">
             <span style={{ fontSize: '0.9375rem', fontWeight: 700, color: 'var(--text-main)' }}>
-              InfiCreator AI Study Plan Generator
+              Saarni AI - Study Plan Generator
             </span>
             <span
               style={{
@@ -58,7 +58,7 @@ export const Navbar = ({ onToggleSidebar }) => {
           {/* Mobile Title */}
           <div className="navbar-mobile-title">
             <span style={{ fontSize: '0.9375rem', fontWeight: 800, color: 'var(--text-main)' }}>
-              InfiCreator
+              Saarni AI
             </span>
           </div>
         </div>

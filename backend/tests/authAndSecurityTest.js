@@ -8,10 +8,10 @@ const User = require('../models/User');
 const StudyPlan = require('../models/StudyPlan');
 const StudySession = require('../models/StudySession');
 
-const JWT_SECRET = process.env.JWT_SECRET || 'inficreator_secure_jwt_token_secret_key_2026_x89a';
+const JWT_SECRET = process.env.JWT_SECRET || 'saarni_ai_secure_jwt_token_secret_key_2026_x89a';
 
 async function runSecurityTests() {
-  console.log('--- STARTING INFICREATOR AUTH & DATA ISOLATION SECURITY TESTS ---\n');
+  console.log('--- STARTING SAARNI AI AUTH & DATA ISOLATION SECURITY TESTS ---\n');
 
   try {
     await connectDB();

@@ -28,14 +28,14 @@ const sendOtpEmail = async (toEmail, otp, userName = 'Student') => {
   const transporter = createTransporter();
 
   const mailOptions = {
-    from: `"InfiCreator Saarni AI" <${process.env.SMTP_USER || 'harshitverma272005@gmail.com'}>`,
+    from: `"Saarni AI" <${process.env.SMTP_USER || 'harshitverma272005@gmail.com'}>`,
     to: toEmail,
-    subject: `Your InfiCreator Verification OTP: ${otp}`,
-    text: `Hello ${userName},\n\nYour One-Time Password (OTP) for InfiCreator registration is: ${otp}\n\nThis OTP is valid for 10 minutes. Please enter it to verify your account.\n\nIf you did not request this, please ignore this email.\n\nBest regards,\nInfiCreator Team`,
+    subject: `Your Saarni AI Verification OTP: ${otp}`,
+    text: `Hello ${userName},\n\nYour One-Time Password (OTP) for Saarni AI registration is: ${otp}\n\nThis OTP is valid for 10 minutes. Please enter it to verify your account.\n\nIf you did not request this, please ignore this email.\n\nBest regards,\nSaarni AI Team`,
     html: `
       <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 520px; margin: 0 auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 12px; background-color: #ffffff;">
         <div style="text-align: center; margin-bottom: 24px;">
-          <h2 style="color: #4f46e5; margin: 0; font-size: 24px;">InfiCreator | Saarni AI</h2>
+          <h2 style="color: #4f46e5; margin: 0; font-size: 24px;">Saarni AI</h2>
           <p style="color: #64748b; font-size: 14px; margin-top: 4px;">Smart Study Plan Generator</p>
         </div>
         <div style="background-color: #f8fafc; border-radius: 8px; padding: 20px; text-align: center; margin-bottom: 20px;">
@@ -47,7 +47,7 @@ const sendOtpEmail = async (toEmail, otp, userName = 'Student') => {
           <p style="color: #94a3b8; font-size: 12px; margin-top: 14px;">Valid for 10 minutes. Do not share this code with anyone.</p>
         </div>
         <p style="color: #94a3b8; font-size: 12px; text-align: center; margin: 0;">
-          If you did not create an account on InfiCreator, you can safely ignore this email.
+          If you did not create an account on Saarni AI, you can safely ignore this email.
         </p>
       </div>
     `,
