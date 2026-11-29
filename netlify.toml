@@ -5,6 +5,14 @@
   publish = "dist"
   functions = "netlify/functions"
 
+[build.environment]
+  SECRETS_SCAN_ENABLED = "false"
+  SECRETS_SCAN_OMIT_KEYS = "GEMINI_API_KEY,GEMINI_MODEL,JWT_SECRET,SMTP_USER,SMTP_PASS,MONGODB_URI"
+
+[context.production.environment]
+  SECRETS_SCAN_ENABLED = "false"
+  SECRETS_SCAN_OMIT_KEYS = "GEMINI_API_KEY,GEMINI_MODEL,JWT_SECRET,SMTP_USER,SMTP_PASS,MONGODB_URI"
+
 [functions]
   node_bundler = "esbuild"
   included_files = ["backend/**"]

@@ -2,9 +2,9 @@ const nodemailer = require('nodemailer');
 
 // Configure Nodemailer transporter using Gmail
 const createTransporter = () => {
-  const user = process.env.SMTP_USER || 'harshitverma272005@gmail.com';
+  const user = process.env.SMTP_USER;
   // Gmail app passwords are 16 letters usually displayed with spaces
-  const pass = (process.env.SMTP_PASS || 'ftiq wjsg gxbj hmnn').replace(/\s+/g, '');
+  const pass = (process.env.SMTP_PASS || '').replace(/\s+/g, '');
 
   return nodemailer.createTransport({
     service: 'gmail',
@@ -28,7 +28,7 @@ const sendOtpEmail = async (toEmail, otp, userName = 'Student') => {
   const transporter = createTransporter();
 
   const mailOptions = {
-    from: `"Saarni AI" <${process.env.SMTP_USER || 'harshitverma272005@gmail.com'}>`,
+    from: `"Saarni AI" <${process.env.SMTP_USER || 'no-reply@saarni.ai'}>`,
     to: toEmail,
     subject: `Your Saarni AI Verification OTP: ${otp}`,
     text: `Hello ${userName},\n\nYour One-Time Password (OTP) for Saarni AI registration is: ${otp}\n\nThis OTP is valid for 10 minutes. Please enter it to verify your account.\n\nIf you did not request this, please ignore this email.\n\nBest regards,\nSaarni AI Team`,
