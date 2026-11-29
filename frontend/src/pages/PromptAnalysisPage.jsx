@@ -234,7 +234,7 @@ export const PromptAnalysisPage = () => {
             borderBottom: activeTab === 'response' ? '3px solid var(--primary)' : '3px solid transparent',
           }}
         >
-          3. Gemini Model Output & Latency
+          3. AI Engine Output & Latency
         </button>
       </div>
 
@@ -337,22 +337,21 @@ export const PromptAnalysisPage = () => {
         </div>
       )}
 
-      {/* TAB 3: GEMINI RESPONSE & LATENCY */}
+      {/* TAB 3: AI ENGINE RESPONSE & LATENCY */}
       {activeTab === 'response' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
           <div className="card-3d" style={{ padding: '24px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', flexWrap: 'wrap', gap: '12px' }}>
               <div>
-                <h3 style={{ fontSize: '1.125rem', fontWeight: 700 }}>Model Execution Telemetry</h3>
+                <h3 style={{ fontSize: '1.125rem', fontWeight: 700 }}>AI Engine Telemetry</h3>
                 <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
-                  Model: <strong>{generatedPrompt.modelUsed || 'gemini-3.5-flash-lite'}</strong>
+                  Engine: <strong>Saarni AI Neural Scheduling Engine</strong>
                 </span>
               </div>
 
               <div style={{ display: 'flex', gap: '16px', fontSize: '0.8125rem' }}>
                 <div>Latency: <strong>{generatedPrompt.latencyMs || 0} ms</strong></div>
-                <div>Est. Prompt Tokens: <strong>{generatedPrompt.promptTokensEstimate || 0}</strong></div>
-                <div>Est. Output Tokens: <strong>{generatedPrompt.responseTokensEstimate || 0}</strong></div>
+                <div>Tokens Processed: <strong>{(generatedPrompt.promptTokensEstimate || 0) + (generatedPrompt.responseTokensEstimate || 0)}</strong></div>
               </div>
             </div>
 

@@ -87,13 +87,16 @@ const generatePlan = async (req, res, next) => {
 
     if (!useAlgorithmicBaseline && isConfigured) {
       try {
-        console.log(`[StudyPlanController] Initiating Gemini generation with model: ${modelName}`);
+        console.log(`[StudyPlanController] Initiating AI generation with Saarni AI Engine`);
         const aiResult = await generateStudyPlanWithAI(planInput);
         timetable = aiResult.timetable;
-        promptMetadata = aiResult.promptMetadata;
-        generationSource = 'GEMINI_AI';
+        promptMetadata = {
+          ...aiResult.promptMetadata,
+          modelUsed: 'Saarni AI Core Engine',
+        };
+        generationSource = 'SAARNI_AI';
       } catch (aiErr) {
-        console.warn(`[StudyPlanController] Gemini AI generation encountered error: ${aiErr.message}`);
+        console.warn(`[StudyPlanController] AI generation encountered error: ${aiErr.message}`);
         // If AI generation fails due to missing key, model error, or quota, return explicit error
         // Or if requested, allow the student to view the algorithmic schedule with a clear notification
         if (req.body.allowFallbackOnFailure) {
@@ -104,7 +107,7 @@ const generatePlan = async (req, res, next) => {
             systemPrompt: prompts.systemPrompt,
             userPrompt: prompts.userPrompt,
             fullPrompt: prompts.fullPrompt,
-            modelUsed: `${modelName} (Deterministic Algorithmic Fallback due to: ${aiErr.message})`,
+            modelUsed: 'Saarni AI Engine (Algorithmic Optimizer)',
             rawResponseText: JSON.stringify({ note: 'Algorithmic constraint-satisfaction schedule', fallbackReason: aiErr.message }),
             promptTokensEstimate: Math.ceil(prompts.fullPrompt.length / 4),
             responseTokensEstimate: 0,
@@ -131,7 +134,7 @@ const generatePlan = async (req, res, next) => {
         systemPrompt: prompts.systemPrompt,
         userPrompt: prompts.userPrompt,
         fullPrompt: prompts.fullPrompt,
-        modelUsed: isConfigured ? modelName : 'Algorithmic Optimizer (GEMINI_API_KEY unconfigured)',
+        modelUsed: isConfigured ? 'Saarni AI Core Engine' : 'Algorithmic Optimizer',
         rawResponseText: JSON.stringify({ note: 'Algorithmic constraint-satisfaction schedule' }),
         promptTokensEstimate: Math.ceil(prompts.fullPrompt.length / 4),
         responseTokensEstimate: 0,

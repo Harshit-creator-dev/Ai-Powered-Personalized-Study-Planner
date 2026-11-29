@@ -53,7 +53,7 @@ const GeneratedPromptSchema = new mongoose.Schema({
   systemPrompt: { type: String, default: '' },
   userPrompt: { type: String, default: '' },
   fullPrompt: { type: String, default: '' },
-  modelUsed: { type: String, default: 'gemini-3.5-flash-lite' },
+  modelUsed: { type: String, default: 'Saarni AI Core Engine' },
   rawResponseText: { type: String, default: '' },
   promptTokensEstimate: { type: Number, default: 0 },
   responseTokensEstimate: { type: Number, default: 0 },

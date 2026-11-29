@@ -99,7 +99,7 @@ export const LandingPage = () => {
           }}
         >
           Transform strict examination deadlines, difficult syllabi, and limited daily hours into a mathematically
-          feasible, cognitive-science timetable using Google Gemini prompt engineering.
+          feasible, cognitive-science timetable using our advanced AI cognitive scheduling engine.
         </p>
 
         <div style={{ display: 'flex', justifyContent: 'center', gap: '16px', flexWrap: 'wrap' }}>
@@ -154,7 +154,7 @@ export const LandingPage = () => {
           </div>
           <h3 style={{ fontSize: '1.25rem', marginBottom: '10px' }}>Dynamic Prompt Engineering</h3>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.9375rem', lineHeight: 1.6 }}>
-            Constructs context-dense system & user prompts providing Gemini with exact pedagogical constraints,
+            Constructs context-dense system & user prompts providing the AI engine with exact pedagogical constraints,
             exam countdowns, and structured JSON output specifications.
           </p>
         </div>
@@ -251,7 +251,7 @@ export const LandingPage = () => {
             <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '0.9rem', color: '#064e3b' }}>
               <li style={{ display: 'flex', gap: '10px' }}>
                 <CheckCircle2 size={18} color="#10b981" style={{ flexShrink: 0 }} />
-                <span>Fully automated intelligent scheduling using Gemini 3.5 Flash Lite prompt engineering.</span>
+                <span>Fully automated intelligent scheduling using the Saarni AI scheduling engine.</span>
               </li>
               <li style={{ display: 'flex', gap: '10px' }}>
                 <CheckCircle2 size={18} color="#10b981" style={{ flexShrink: 0 }} />

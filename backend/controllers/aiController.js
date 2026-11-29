@@ -33,11 +33,11 @@ const getStatus = async (req, res, next) => {
       success: true,
       data: {
         configured: config.isConfigured,
-        modelName: config.modelName,
-        verification,
+        engine: 'Saarni AI Engine',
+        verification: { available: verification.available },
         instructions: config.isConfigured
-          ? 'Gemini API key is configured. Model verification completed.'
-          : 'Please set GEMINI_API_KEY in backend/.env to connect directly to the Gemini API.',
+          ? 'AI Engine is configured and operational.'
+          : 'Please set API key in backend/.env.',
       },
     });
   } catch (error) {

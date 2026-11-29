@@ -36,7 +36,7 @@ export const AboutPage = () => {
         </h1>
         <p style={{ color: 'var(--text-muted)', fontSize: '1.0625rem', maxWidth: '750px', margin: '0 auto', lineHeight: 1.6 }}>
           A full-stack research-grade web application demonstrating how structured prompt engineering, cognitive load theory,
-          and deterministic post-validation transform LLM output into mathematically feasible academic timetables.
+          and deterministic post-validation transform AI generation output into mathematically feasible academic timetables.
         </p>
       </div>
 
@@ -101,18 +101,18 @@ export const AboutPage = () => {
       <div className="card-3d" style={{ padding: '32px', backgroundColor: '#ffffff' }}>
         <h2 style={{ fontSize: '1.375rem', fontWeight: 800, marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '10px' }}>
           <BrainCircuit size={22} color="var(--primary)" />
-          <span>3. Proposed Solution: Prompt Engineering with Gemini 3.5 Flash Lite</span>
+          <span>3. Proposed Solution: Prompt Engineering with Saarni AI Engine</span>
         </h2>
         <p style={{ color: 'var(--text-muted)', lineHeight: 1.7, fontSize: '0.9375rem', marginBottom: '16px' }}>
           Our solution treats timetable construction as a <strong>Context-Grounded Constraint Satisfaction Problem</strong>.
-          Through five specific prompt engineering techniques, we elicit optimal scheduling behavior from Google Gemini:
+          Through five specific prompt engineering techniques, we elicit optimal scheduling behavior from the AI Engine:
         </p>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '16px' }}>
           <div style={{ padding: '16px', borderRadius: '12px', backgroundColor: '#eef2ff', border: '1px solid rgba(99, 102, 241, 0.2)' }}>
             <h4 style={{ color: 'var(--primary)', fontWeight: 700, marginBottom: '4px', fontSize: '0.875rem' }}>1. Role & Persona Framing</h4>
             <p style={{ color: '#312e81', fontSize: '0.8125rem', lineHeight: 1.5 }}>
-              Positions Gemini as a Senior Academic Scheduling Architect and Cognitive Learning Scientist with strict mandates.
+              Positions the AI System as a Senior Academic Scheduling Architect and Cognitive Learning Scientist with strict mandates.
             </p>
           </div>
 

@@ -57,9 +57,9 @@ const handleHealth = async (req, res) => {
     timestamp: new Date().toISOString(),
     uptime: process.uptime(),
     database: dbStatus,
-    gemini: {
+    aiEngine: {
       configured: geminiConfig.isConfigured,
-      model: geminiConfig.modelName,
+      status: geminiConfig.isConfigured ? 'Operational' : 'Key Required',
     },
     version: '1.0.0',
     app: 'AI-Powered Personalized Study Plan Generator',
@@ -113,7 +113,7 @@ const startServer = async () => {
       console.log(`=======================================================`);
       console.log(`🚀 Study Plan Generator Backend running on port ${PORT}`);
       console.log(`📡 Health Check: http://localhost:${PORT}/api/health`);
-      console.log(`🤖 Target Gemini Model: ${process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite'}`);
+      console.log(`🤖 AI Engine Status: ${geminiConfig.isConfigured ? 'Operational' : 'Fallback'}`);
       console.log(`=======================================================`);
     });
   } catch (error) {

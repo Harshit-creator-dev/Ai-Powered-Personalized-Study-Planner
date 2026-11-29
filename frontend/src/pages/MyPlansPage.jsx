@@ -136,7 +136,7 @@ export const MyPlansPage = () => {
           <FolderKanban size={48} color="var(--primary)" style={{ margin: '0 auto 16px auto', opacity: 0.8 }} />
           <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '8px' }}>No Saved Study Plans Yet</h3>
           <p style={{ color: 'var(--text-muted)', maxWidth: '440px', margin: '0 auto 20px auto', fontSize: '0.9375rem' }}>
-            Generate your first personalized timetable with Google Gemini to start tracking your exam preparation.
+            Generate your first personalized timetable with AI to start tracking your exam preparation.
           </p>
           <Link to="/create-plan" className="btn btn-primary">
             <Sparkles size={16} />

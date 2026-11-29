@@ -226,7 +226,7 @@ export const CreatePlanPage = () => {
 
     try {
       setTimeout(() => {
-        setGenerationStep('Sending engineered prompt to Google Gemini 3.5 Flash Lite API...');
+        setGenerationStep('Synthesizing constraints with AI Scheduling Engine...');
       }, 700);
 
       const response = await generateStudyPlan(payload);

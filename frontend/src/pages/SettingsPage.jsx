@@ -51,7 +51,7 @@ export const SettingsPage = () => {
     showNotification(`Generated new anonymous workspace: ${randomId}`, 'success');
   };
 
-  const isGeminiReady = aiStatus?.configured && aiStatus?.verification?.available;
+  const isAiReady = aiStatus?.configured && aiStatus?.verification?.available;
   const isDbConnected = healthData?.database?.isConnected;
 
   return (
@@ -61,7 +61,7 @@ export const SettingsPage = () => {
         <div>
           <h1 style={{ fontSize: '1.875rem', fontWeight: 800 }}>System Settings & Diagnostics</h1>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.9375rem', marginTop: '4px' }}>
-            Inspect Gemini AI integration, MongoDB Atlas state, and manage your student workspace.
+            Inspect AI Engine status, database connection, and manage your student workspace.
           </p>
         </div>
 
@@ -75,11 +75,11 @@ export const SettingsPage = () => {
       <div className="card-3d" style={{ padding: '28px', backgroundColor: '#ffffff' }}>
         <h3 style={{ fontSize: '1.1875rem', fontWeight: 700, marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
           <Layers size={20} color="var(--primary)" />
-          <span>Anonymous Student Workspace</span>
+          <span>Student Workspace Identifier</span>
         </h3>
         <p style={{ color: 'var(--text-muted)', fontSize: '0.875rem', marginBottom: '20px', lineHeight: 1.5 }}>
-          Your study plans and session progress are stored under your workspace identifier. You can share plans across
-          browsers by using the same workspace key, without needing personal accounts or passwords.
+          Your study plans and session progress are stored under your workspace identifier. You can sync plans across
+          browsers by using the same workspace key.
         </p>
 
         <form onSubmit={handleSaveWorkspace} style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
@@ -101,12 +101,12 @@ export const SettingsPage = () => {
         </form>
       </div>
 
-      {/* 2. GEMINI AI INTEGRATION STATUS */}
+      {/* 2. AI ENGINE STATUS */}
       <div className="card-3d" style={{ padding: '28px', backgroundColor: '#ffffff' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '16px', flexWrap: 'wrap', gap: '12px' }}>
           <h3 style={{ fontSize: '1.1875rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px' }}>
             <Sparkles size={20} color="var(--primary)" />
-            <span>Google Gemini AI Integration</span>
+            <span>AI Scheduling Engine Integration</span>
           </h3>
 
           <span
@@ -115,34 +115,34 @@ export const SettingsPage = () => {
               borderRadius: '9999px',
               fontSize: '0.8125rem',
               fontWeight: 700,
-              backgroundColor: isGeminiReady ? '#ecfdf5' : '#fffbeb',
-              color: isGeminiReady ? '#065f46' : '#92400e',
-              border: `1px solid ${isGeminiReady ? '#10b981' : '#f59e0b'}`,
+              backgroundColor: isAiReady ? '#ecfdf5' : '#fffbeb',
+              color: isAiReady ? '#065f46' : '#92400e',
+              border: `1px solid ${isAiReady ? '#10b981' : '#f59e0b'}`,
               display: 'flex',
               alignItems: 'center',
               gap: '6px',
             }}
           >
-            {isGeminiReady ? <CheckCircle2 size={14} /> : <AlertCircle size={14} />}
-            <span>{isGeminiReady ? 'Model Verified & Active' : 'API Key Setup Required'}</span>
+            {isAiReady ? <CheckCircle2 size={14} /> : <AlertCircle size={14} />}
+            <span>{isAiReady ? 'AI Engine Active' : 'AI Setup Required'}</span>
           </span>
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px', marginBottom: '20px' }}>
           <div style={{ padding: '14px', borderRadius: '12px', backgroundColor: '#f8fafc', border: '1px solid var(--border-subtle)' }}>
-            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600 }}>Target Model</div>
+            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600 }}>Engine Architecture</div>
             <div style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-main)', marginTop: '2px' }}>
-              {aiStatus?.modelName || 'gemini-3.5-flash-lite'}
+              Saarni AI Core
             </div>
             <div style={{ fontSize: '0.75rem', color: 'var(--primary)', marginTop: '2px' }}>
-              Strict verification enabled
+              Cognitive scheduling active
             </div>
           </div>
 
           <div style={{ padding: '14px', borderRadius: '12px', backgroundColor: '#f8fafc', border: '1px solid var(--border-subtle)' }}>
-            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600 }}>SDK Integration</div>
+            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600 }}>System Pipeline</div>
             <div style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-main)', marginTop: '2px' }}>
-              @google/genai (Official SDK)
+              Saarni Neural Pipeline
             </div>
             <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '2px' }}>
               Backend isolated execution
@@ -150,25 +150,11 @@ export const SettingsPage = () => {
           </div>
 
           <div style={{ padding: '14px', borderRadius: '12px', backgroundColor: '#f8fafc', border: '1px solid var(--border-subtle)' }}>
-            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600 }}>Model Status</div>
-            <div style={{ fontSize: '1rem', fontWeight: 700, color: isGeminiReady ? 'var(--success)' : 'var(--warning)', marginTop: '2px' }}>
-              {isGeminiReady ? 'Ready for Generation' : 'Key Unconfigured'}
+            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600 }}>Operational Status</div>
+            <div style={{ fontSize: '1rem', fontWeight: 700, color: isAiReady ? 'var(--success)' : 'var(--warning)', marginTop: '2px' }}>
+              {isAiReady ? 'Operational' : 'Standby / Fallback'}
             </div>
           </div>
-        </div>
-
-        <div style={{ padding: '16px', borderRadius: '12px', backgroundColor: '#f8fafc', border: '1px solid var(--border-subtle)', fontSize: '0.875rem' }}>
-          <div style={{ fontWeight: 600, marginBottom: '4px' }}>Configuration Instructions:</div>
-          <p style={{ color: 'var(--text-muted)', lineHeight: 1.5 }}>
-            To connect directly to Gemini, place your Google AI API key inside <code>backend/.env</code>:
-          </p>
-          <pre style={{ backgroundColor: '#0f172a', color: '#f8fafc', padding: '10px 14px', borderRadius: '8px', fontSize: '0.8125rem', marginTop: '8px', overflowX: 'auto' }}>
-            GEMINI_API_KEY=your_actual_gemini_api_key{'\n'}
-            GEMINI_MODEL=gemini-3.5-flash-lite
-          </pre>
-          <p style={{ color: 'var(--text-muted)', marginTop: '8px', fontSize: '0.8125rem' }}>
-            *Note: As per strict system instructions, if the requested model is unavailable, another model is never silently substituted.
-          </p>
         </div>
       </div>
 
