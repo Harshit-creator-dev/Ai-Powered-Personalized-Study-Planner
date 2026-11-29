@@ -10,10 +10,29 @@ const api = axios.create({
   },
 });
 
+// Request interceptor to attach JWT token
+api.interceptors.request.use(
+  (config) => {
+    const token = localStorage.getItem('inficreator_auth_token');
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+    return config;
+  },
+  (error) => Promise.reject(error)
+);
+
 // Response interceptor for consistent error extraction
 api.interceptors.response.use(
   (response) => response.data,
   (error) => {
+    if (error.response?.status === 401) {
+      // If unauthorized and token exists, clear token
+      if (localStorage.getItem('inficreator_auth_token')) {
+        localStorage.removeItem('inficreator_auth_token');
+        localStorage.removeItem('inficreator_auth_user');
+      }
+    }
     const errorMsg = error.response?.data?.message || error.message || 'An unexpected API error occurred.';
     const customError = new Error(errorMsg);
     customError.statusCode = error.response?.status;
@@ -21,6 +40,13 @@ api.interceptors.response.use(
     return Promise.reject(customError);
   }
 );
+
+// Authentication APIs
+export const registerUser = (userData) => api.post('/auth/register', userData);
+export const verifyOtp = (otpData) => api.post('/auth/verify-otp', otpData);
+export const resendOtp = (data) => api.post('/auth/resend-otp', data);
+export const loginUser = (credentials) => api.post('/auth/login', credentials);
+export const getCurrentUser = () => api.get('/auth/me');
 
 // Study Plan APIs
 export const generateStudyPlan = (planData) => api.post('/study-plans/generate', planData);

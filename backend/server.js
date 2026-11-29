@@ -8,6 +8,7 @@ const errorHandler = require('./middleware/errorHandler');
 const { sampleStudyPlanData } = require('./utils/seedData');
 
 // Import routes
+const authRoutes = require('./routes/authRoutes');
 const studyPlanRoutes = require('./routes/studyPlanRoutes');
 const studySessionRoutes = require('./routes/studySessionRoutes');
 const aiRoutes = require('./routes/aiRoutes');
@@ -27,7 +28,11 @@ app.use(express.json({ limit: '10mb' }));
 app.use(morgan('dev'));
 
 // Mount API routes (supports both /api/* and root prefixes)
+app.use('/api/auth', authRoutes);
+app.use('/auth', authRoutes);
+
 app.use('/api/study-plans', studyPlanRoutes);
+
 app.use('/study-plans', studyPlanRoutes);
 
 app.use('/api/sessions', studySessionRoutes);
@@ -81,6 +86,10 @@ app.get('/', (req, res) => {
     status: 'Active',
     endpoints: [
       '/api/health',
+      '/api/auth/register',
+      '/api/auth/verify-otp',
+      '/api/auth/login',
+      '/api/auth/me',
       '/api/sample-data',
       '/api/study-plans',
       '/api/study-plans/generate',

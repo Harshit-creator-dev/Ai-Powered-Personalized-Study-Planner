@@ -9,7 +9,18 @@ const { evaluateStudyPlan } = require('../services/evaluationEngine');
 const getSessionsByPlanId = async (req, res, next) => {
   try {
     const { planId } = req.params;
-    const sessions = await StudySession.find({ studyPlanId: planId }).sort({ date: 1, createdAt: 1 });
+    const userId = req.user.id;
+
+    // Verify user owns the parent study plan
+    const plan = await StudyPlan.findOne({ _id: planId, userId });
+    if (!plan) {
+      return res.status(404).json({
+        success: false,
+        message: 'Study plan not found or access denied.',
+      });
+    }
+
+    const sessions = await StudySession.find({ studyPlanId: planId, userId }).sort({ date: 1, createdAt: 1 });
     res.status(200).json({
       success: true,
       count: sessions.length,
@@ -28,10 +39,11 @@ const toggleSessionComplete = async (req, res, next) => {
   try {
     const { id } = req.params;
     const { completed } = req.body;
+    const userId = req.user.id;
 
-    const session = await StudySession.findById(id);
+    const session = await StudySession.findOne({ _id: id, userId });
     if (!session) {
-      return res.status(404).json({ success: false, message: 'Study session not found.' });
+      return res.status(404).json({ success: false, message: 'Study session not found or access denied.' });
     }
 
     session.completed = completed !== undefined ? completed : !session.completed;
@@ -40,7 +52,7 @@ const toggleSessionComplete = async (req, res, next) => {
 
     // Sync with parent study plan timetable
     if (session.studyPlanId) {
-      const plan = await StudyPlan.findById(session.studyPlanId);
+      const plan = await StudyPlan.findOne({ _id: session.studyPlanId, userId });
       if (plan && plan.timetable) {
         const item = plan.timetable.find((t) => t.sessionId && t.sessionId.toString() === id.toString() || (t.date === session.date && t.topic === session.topic && t.subject === session.subject));
         if (item) {
@@ -67,19 +79,25 @@ const toggleSessionComplete = async (req, res, next) => {
 const updateSession = async (req, res, next) => {
   try {
     const { id } = req.params;
-    const updatedSession = await StudySession.findByIdAndUpdate(
-      id,
-      { $set: req.body },
+    const userId = req.user.id;
+
+    const updateData = { ...req.body };
+    delete updateData.userId;
+    delete updateData.studyPlanId;
+
+    const updatedSession = await StudySession.findOneAndUpdate(
+      { _id: id, userId },
+      { $set: updateData },
       { returnDocument: 'after', runValidators: true }
     );
 
     if (!updatedSession) {
-      return res.status(404).json({ success: false, message: 'Study session not found.' });
+      return res.status(404).json({ success: false, message: 'Study session not found or access denied.' });
     }
 
     // Sync with parent study plan and re-evaluate
     if (updatedSession.studyPlanId) {
-      const plan = await StudyPlan.findById(updatedSession.studyPlanId);
+      const plan = await StudyPlan.findOne({ _id: updatedSession.studyPlanId, userId });
       if (plan) {
         const itemIndex = plan.timetable.findIndex((t) => t.sessionId && t.sessionId.toString() === id.toString());
         if (itemIndex > -1) {
@@ -115,15 +133,17 @@ const updateSession = async (req, res, next) => {
 const deleteSession = async (req, res, next) => {
   try {
     const { id } = req.params;
-    const session = await StudySession.findByIdAndDelete(id);
+    const userId = req.user.id;
+
+    const session = await StudySession.findOneAndDelete({ _id: id, userId });
 
     if (!session) {
-      return res.status(404).json({ success: false, message: 'Study session not found.' });
+      return res.status(404).json({ success: false, message: 'Study session not found or access denied.' });
     }
 
     // Remove from parent plan
     if (session.studyPlanId) {
-      const plan = await StudyPlan.findById(session.studyPlanId);
+      const plan = await StudyPlan.findOne({ _id: session.studyPlanId, userId });
       if (plan) {
         plan.timetable = plan.timetable.filter((t) => !(t.sessionId && t.sessionId.toString() === id.toString()));
         plan.evaluationResults = evaluateStudyPlan(plan, plan.timetable);

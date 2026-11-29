@@ -163,14 +163,15 @@ const generatePlan = async (req, res, next) => {
     // Check if regenerating an existing plan
     let savedPlan = null;
     const existingId = req.body._id || req.body.planId || req.body.id;
+    const userId = req.user.id;
 
     if (existingId) {
-      savedPlan = await StudyPlan.findById(existingId);
+      savedPlan = await StudyPlan.findOne({ _id: existingId, userId });
     }
 
     if (savedPlan) {
       // Regenerate in-place: clean up old sessions first to prevent duplicate accumulation
-      await StudySession.deleteMany({ studyPlanId: savedPlan._id });
+      await StudySession.deleteMany({ studyPlanId: savedPlan._id, userId });
 
       savedPlan.planName = planInput.planName;
       savedPlan.subjects = planInput.subjects;
@@ -187,6 +188,7 @@ const generatePlan = async (req, res, next) => {
     } else {
       // Create fresh plan document
       const newPlan = new StudyPlan({
+        userId,
         workspaceId,
         planName: planInput.planName,
         subjects: planInput.subjects,
@@ -205,6 +207,7 @@ const generatePlan = async (req, res, next) => {
 
     // Create corresponding StudySession documents
     const sessionDocs = savedPlan.timetable.map((item) => ({
+      userId,
       studyPlanId: savedPlan._id,
       workspaceId,
       date: item.date,
@@ -246,7 +249,10 @@ const generatePlan = async (req, res, next) => {
  */
 const createPlan = async (req, res, next) => {
   try {
-    const newPlan = new StudyPlan(req.body);
+    const newPlan = new StudyPlan({
+      ...req.body,
+      userId: req.user.id,
+    });
     const savedPlan = await newPlan.save();
     res.status(201).json({ success: true, data: savedPlan });
   } catch (error) {
@@ -255,13 +261,16 @@ const createPlan = async (req, res, next) => {
 };
 
 /**
- * Get all study plans for a workspace
+ * Get all study plans for the logged-in user
  * GET /api/study-plans
  */
 const getAllPlans = async (req, res, next) => {
   try {
-    const workspaceId = req.query.workspaceId || 'default-student-workspace';
-    const plans = await StudyPlan.find({ workspaceId }).sort({ createdAt: -1 });
+    const query = { userId: req.user.id };
+    if (req.query.workspaceId && req.query.workspaceId !== 'default-student-workspace') {
+      query.workspaceId = req.query.workspaceId;
+    }
+    const plans = await StudyPlan.find(query).sort({ createdAt: -1 });
     res.status(200).json({
       success: true,
       count: plans.length,
@@ -273,14 +282,17 @@ const getAllPlans = async (req, res, next) => {
 };
 
 /**
- * Get single study plan by ID
+ * Get single study plan by ID (strictly scoped to owner)
  * GET /api/study-plans/:id
  */
 const getPlanById = async (req, res, next) => {
   try {
-    const plan = await StudyPlan.findById(req.params.id);
+    const plan = await StudyPlan.findOne({
+      _id: req.params.id,
+      userId: req.user.id,
+    });
     if (!plan) {
-      return res.status(404).json({ success: false, message: 'Study plan not found.' });
+      return res.status(404).json({ success: false, message: 'Study plan not found or access denied.' });
     }
     res.status(200).json({ success: true, data: plan });
   } catch (error) {
@@ -289,18 +301,21 @@ const getPlanById = async (req, res, next) => {
 };
 
 /**
- * Update a study plan
+ * Update a study plan (strictly scoped to owner)
  * PUT /api/study-plans/:id
  */
 const updatePlan = async (req, res, next) => {
   try {
-    const updatedPlan = await StudyPlan.findByIdAndUpdate(
-      req.params.id,
-      { $set: req.body },
+    const updateData = { ...req.body };
+    delete updateData.userId; // Prevent hijacking ownership
+
+    const updatedPlan = await StudyPlan.findOneAndUpdate(
+      { _id: req.params.id, userId: req.user.id },
+      { $set: updateData },
       { returnDocument: 'after', runValidators: true }
     );
     if (!updatedPlan) {
-      return res.status(404).json({ success: false, message: 'Study plan not found.' });
+      return res.status(404).json({ success: false, message: 'Study plan not found or access denied.' });
     }
     res.status(200).json({ success: true, data: updatedPlan });
   } catch (error) {
@@ -309,17 +324,20 @@ const updatePlan = async (req, res, next) => {
 };
 
 /**
- * Delete a study plan
+ * Delete a study plan (strictly scoped to owner)
  * DELETE /api/study-plans/:id
  */
 const deletePlan = async (req, res, next) => {
   try {
-    const plan = await StudyPlan.findByIdAndDelete(req.params.id);
+    const plan = await StudyPlan.findOneAndDelete({
+      _id: req.params.id,
+      userId: req.user.id,
+    });
     if (!plan) {
-      return res.status(404).json({ success: false, message: 'Study plan not found.' });
+      return res.status(404).json({ success: false, message: 'Study plan not found or access denied.' });
     }
-    // Cascade delete sessions
-    await StudySession.deleteMany({ studyPlanId: req.params.id });
+    // Cascade delete sessions belonging to this user and plan
+    await StudySession.deleteMany({ studyPlanId: req.params.id, userId: req.user.id });
     res.status(200).json({ success: true, message: 'Study plan and associated sessions deleted.' });
   } catch (error) {
     next(error);

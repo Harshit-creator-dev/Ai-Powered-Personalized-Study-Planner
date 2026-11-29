@@ -9,10 +9,10 @@ const { validateConstraints } = require('../services/schedulerEngine');
 const evaluatePlan = async (req, res, next) => {
   try {
     const { planId } = req.params;
-    const plan = await StudyPlan.findById(planId);
+    const plan = await StudyPlan.findOne({ _id: planId, userId: req.user.id });
 
     if (!plan) {
-      return res.status(404).json({ success: false, message: 'Study plan not found.' });
+      return res.status(404).json({ success: false, message: 'Study plan not found or access denied.' });
     }
 
     const evaluationResults = evaluateStudyPlan(plan, plan.timetable);
@@ -41,10 +41,10 @@ const evaluatePlan = async (req, res, next) => {
 const getPlanEvaluation = async (req, res, next) => {
   try {
     const { planId } = req.params;
-    const plan = await StudyPlan.findById(planId);
+    const plan = await StudyPlan.findOne({ _id: planId, userId: req.user.id });
 
     if (!plan) {
-      return res.status(404).json({ success: false, message: 'Study plan not found.' });
+      return res.status(404).json({ success: false, message: 'Study plan not found or access denied.' });
     }
 
     const validation = validateConstraints(plan, plan.timetable);

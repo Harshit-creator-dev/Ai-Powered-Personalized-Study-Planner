@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const authMiddleware = require('../middleware/authMiddleware');
 const {
   generatePlan,
   createPlan,
@@ -8,6 +9,9 @@ const {
   updatePlan,
   deletePlan,
 } = require('../controllers/studyPlanController');
+
+// All study plan routes require authentication
+router.use(authMiddleware);
 
 // POST /api/study-plans/generate
 router.post('/generate', generatePlan);

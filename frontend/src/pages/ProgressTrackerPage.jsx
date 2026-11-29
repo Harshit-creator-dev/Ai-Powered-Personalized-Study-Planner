@@ -53,7 +53,7 @@ export const ProgressTrackerPage = () => {
       </div>
 
       {/* TOP 4 METRICS CARDS */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '20px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '16px' }}>
         <StatCard
           title="Overall Mastery Rate"
           value={`${summary.overallCompletionRate}%`}

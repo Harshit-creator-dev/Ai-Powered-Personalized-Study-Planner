@@ -22,10 +22,14 @@ const normalizeActivityType = (type) => {
  */
 const getDashboardStats = async (req, res, next) => {
   try {
-    const workspaceId = req.query.workspaceId || 'default-student-workspace';
+    const userId = req.user.id;
     const planId = req.query.planId;
+    const query = { userId };
+    if (req.query.workspaceId && req.query.workspaceId !== 'default-student-workspace') {
+      query.workspaceId = req.query.workspaceId;
+    }
 
-    const plans = await StudyPlan.find({ workspaceId }).sort({ createdAt: -1 });
+    const plans = await StudyPlan.find(query).sort({ createdAt: -1 });
 
     const targetPlan = planId 
       ? plans.find((p) => p._id.toString() === planId.toString()) || plans[0]

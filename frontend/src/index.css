@@ -303,3 +303,102 @@ h1, h2, h3, h4, h5, h6 {
 .pulse-glow {
   animation: pulseGlow 2.5s infinite;
 }
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Sidebar Responsive Styles */
+.app-sidebar {
+  width: 260px;
+  min-width: 260px;
+  background-color: #ffffff;
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sidebar-overlay {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .app-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 280px;
+    max-width: 85vw;
+    z-index: 100;
+    transform: translateX(-100%);
+    box-shadow: 8px 0 32px rgba(15, 23, 42, 0.15);
+  }
+
+  .app-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(15, 23, 42, 0.5);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 95;
+  }
+}
+
+/* Mobile Responsiveness Improvements across UI */
+@media (max-width: 768px) {
+  .content-body {
+    padding: 16px 12px;
+  }
+
+  .card-3d, .card-3d-static {
+    padding: 18px 14px !important;
+    border-radius: 16px;
+  }
+
+  .navbar-desktop-title {
+    display: none !important;
+  }
+
+  .navbar-mobile-title {
+    display: block !important;
+  }
+
+  .btn-lg {
+    padding: 11px 18px;
+    font-size: 0.9375rem;
+  }
+}
+
+@media (min-width: 769px) {
+  .navbar-desktop-title {
+    display: block !important;
+  }
+
+  .navbar-mobile-title {
+    display: none !important;
+  }
+}
+
+/* Responsive Table Wrapper */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+

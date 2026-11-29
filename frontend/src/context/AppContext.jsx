@@ -31,6 +31,12 @@ export const AppProvider = ({ children }) => {
   };
 
   const refreshPlans = useCallback(async () => {
+    const token = localStorage.getItem('inficreator_auth_token');
+    if (!token) {
+      setPlans([]);
+      setCurrentPlan(null);
+      return;
+    }
     try {
       const res = await getAllStudyPlans(workspaceId);
       if (res.success) {
@@ -45,6 +51,11 @@ export const AppProvider = ({ children }) => {
   }, [workspaceId, currentPlan]);
 
   const refreshDashboard = useCallback(async (targetPlanId) => {
+    const token = localStorage.getItem('inficreator_auth_token');
+    if (!token) {
+      setDashboardStats(null);
+      return;
+    }
     try {
       const activeId = targetPlanId || currentPlan?._id;
       const res = await getDashboardStats(workspaceId, activeId);

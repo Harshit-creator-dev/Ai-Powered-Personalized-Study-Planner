@@ -1,6 +1,12 @@
 const mongoose = require('mongoose');
 
 const StudySessionSchema = new mongoose.Schema({
+  userId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'User',
+    required: true,
+    index: true,
+  },
   studyPlanId: { 
     type: mongoose.Schema.Types.ObjectId, 
     ref: 'StudyPlan', 
@@ -68,6 +74,8 @@ const StudySessionSchema = new mongoose.Schema({
 });
 
 // Composite index for querying sessions by plan and date
+StudySessionSchema.index({ userId: 1, date: 1 });
+StudySessionSchema.index({ userId: 1, completed: 1 });
 StudySessionSchema.index({ studyPlanId: 1, date: 1 });
 StudySessionSchema.index({ workspaceId: 1, completed: 1 });
 

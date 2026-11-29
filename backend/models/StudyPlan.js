@@ -78,6 +78,12 @@ const TimetableItemSchema = new mongoose.Schema({
 }, { _id: true });
 
 const StudyPlanSchema = new mongoose.Schema({
+  userId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'User',
+    required: true,
+    index: true,
+  },
   workspaceId: { 
     type: String, 
     required: true, 
@@ -127,6 +133,7 @@ const StudyPlanSchema = new mongoose.Schema({
 });
 
 // Indexes for fast querying
+StudyPlanSchema.index({ userId: 1, createdAt: -1 });
 StudyPlanSchema.index({ workspaceId: 1, createdAt: -1 });
 StudyPlanSchema.index({ planningStartDate: 1, planningEndDate: 1 });
 

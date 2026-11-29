@@ -15,13 +15,21 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { useAuth } from '../context/AuthContext';
 import { getSampleData, generateStudyPlan } from '../services/api';
 
 export const LandingPage = () => {
   const navigate = useNavigate();
   const { setCurrentPlan, showNotification, refreshPlans, refreshDashboard } = useApp();
+  const { isAuthenticated } = useAuth();
 
   const handleQuickLoadSample = async () => {
+    if (!isAuthenticated) {
+      showNotification('Please log in or register to generate and save personalized study plans.', 'warning');
+      navigate('/login');
+      return;
+    }
+
     try {
       showNotification('Loading Section 17 sample test dataset (DSA, DBMS, OS, NLP)...', 'info');
       const res = await getSampleData();
@@ -95,10 +103,27 @@ export const LandingPage = () => {
         </p>
 
         <div style={{ display: 'flex', justifyContent: 'center', gap: '16px', flexWrap: 'wrap' }}>
-          <Link to="/create-plan" className="btn btn-primary btn-lg">
-            <span>Create Study Plan</span>
-            <ArrowRight size={18} />
-          </Link>
+          {isAuthenticated ? (
+            <>
+              <Link to="/dashboard" className="btn btn-primary btn-lg">
+                <span>Go to Dashboard</span>
+                <ArrowRight size={18} />
+              </Link>
+              <Link to="/create-plan" className="btn btn-secondary btn-lg">
+                <span>Create Study Plan</span>
+              </Link>
+            </>
+          ) : (
+            <>
+              <Link to="/register" className="btn btn-primary btn-lg">
+                <span>Get Started (Register)</span>
+                <ArrowRight size={18} />
+              </Link>
+              <Link to="/login" className="btn btn-secondary btn-lg">
+                <span>Sign In to Account</span>
+              </Link>
+            </>
+          )}
           <button onClick={handleQuickLoadSample} className="btn btn-secondary btn-lg">
             <Zap size={18} color="var(--primary)" />
             <span>Load Fictional Test Dataset</span>

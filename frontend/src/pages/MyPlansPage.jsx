@@ -144,7 +144,7 @@ export const MyPlansPage = () => {
           </Link>
         </div>
       ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '24px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '20px' }}>
           {plans.map((plan) => {
             const totalHours = (plan.timetable || []).reduce((acc, s) => acc + (Number(s.duration) || 0), 0);
             const completedCount = (plan.timetable || []).filter((s) => s.completed).length;

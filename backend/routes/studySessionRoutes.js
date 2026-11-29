@@ -1,11 +1,15 @@
 const express = require('express');
 const router = express.Router();
+const authMiddleware = require('../middleware/authMiddleware');
 const {
   getSessionsByPlanId,
   toggleSessionComplete,
   updateSession,
   deleteSession,
 } = require('../controllers/studySessionController');
+
+// All study session routes require authentication
+router.use(authMiddleware);
 
 // GET /api/sessions/:planId
 router.get('/:planId', getSessionsByPlanId);

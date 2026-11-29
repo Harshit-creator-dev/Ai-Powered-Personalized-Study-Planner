@@ -93,7 +93,7 @@ export const DashboardPage = () => {
       </div>
 
       {/* 4 TOP STAT CARDS */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '20px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '16px' }}>
         <StatCard
           title="Total Study Hours"
           value={`${summary.totalScheduledHours}h`}
@@ -125,7 +125,7 @@ export const DashboardPage = () => {
       </div>
 
       {/* TWO-COLUMN GRID: EXAM COUNTDOWN + PENDING SESSIONS */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: '24px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '20px' }}>
         {/* UPCOMING EXAMS COUNTDOWN CARD */}
         <div className="card-3d" style={{ padding: '24px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px' }}>
@@ -263,7 +263,7 @@ export const DashboardPage = () => {
       </div>
 
       {/* SUBJECT PROGRESS BARS & PEDAGOGICAL BREAKDOWN */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '24px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '20px' }}>
         {/* Subject-Wise Mastery */}
         <div className="card-3d" style={{ padding: '24px' }}>
           <h3 style={{ fontSize: '1.125rem', fontWeight: 700, marginBottom: '16px' }}>
